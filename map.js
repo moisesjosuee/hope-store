@@ -22,60 +22,165 @@
 
   // Lugares / puntos de referencia exactos muy buscados en Maracay y Aragua
   const ARAGUA_LANDMARKS = [
-    { name: "C.C. Las Américas / Parque Las Américas (Las Delicias)", lat: 10.2738, lng: -67.5792, zone: "Las Delicias" },
-    { name: "C.C. Paseo Las Delicias I y II", lat: 10.2775, lng: -67.5778, zone: "Las Delicias" },
-    { name: "C.C. Hyper Jumbo Mall", lat: 10.2496, lng: -67.5892, zone: "Centro / Av. Casanova Godoy" },
-    { name: "C.C. Parque Aragua", lat: 10.2478, lng: -67.5955, zone: "Parque Aragua" },
-    { name: "C.C. Maracay Plaza", lat: 10.2415, lng: -67.5894, zone: "Av. Bermúdez" },
-    { name: "C.C. Global", lat: 10.2580, lng: -67.5931, zone: "Av. Bolívar Este" },
-    { name: "C.C. Unicentro Maracay", lat: 10.2512, lng: -67.5908, zone: "Av. Bolívar" },
-    { name: "C.C. Parque Los Aviadores (Palo Negro)", lat: 10.1895, lng: -67.5471, zone: "Palo Negro" },
-    { name: "C.C. La Morita / Diga Center", lat: 10.2289, lng: -67.5295, zone: "La Morita" },
-    { name: "Hospital Central de Maracay (HCM)", lat: 10.2646, lng: -67.5829, zone: "La Floresta / Soledad" },
-    { name: "UCV Campus Maracay (Agronomía / Veterinaria)", lat: 10.2722, lng: -67.6114, zone: "El Limón / Av. Universidad" },
-    { name: "Terminal Central de Maracay", lat: 10.2412, lng: -67.5973, zone: "Centro Sur" },
-    { name: "Plaza Bolívar de Maracay", lat: 10.2528, lng: -67.6004, zone: "Centro de Maracay" },
+    { name: "C.C. Las Américas / Parque Las Américas (Las Delicias)", lat: 10.2738, lng: -67.5792, zone: "Maracay · Las Delicias" },
+    { name: "C.C. Paseo Las Delicias I y II", lat: 10.2775, lng: -67.5778, zone: "Maracay · Las Delicias" },
+    { name: "C.C. Hyper Jumbo Mall", lat: 10.2496, lng: -67.5892, zone: "Maracay · Av. Casanova Godoy" },
+    { name: "C.C. Parque Aragua", lat: 10.2478, lng: -67.5955, zone: "Maracay · Parque Aragua" },
+    { name: "C.C. Maracay Plaza", lat: 10.2415, lng: -67.5894, zone: "Maracay · Av. Bermúdez" },
+    { name: "C.C. Global", lat: 10.2580, lng: -67.5931, zone: "Maracay · Av. Bolívar Este" },
+    { name: "C.C. Unicentro Maracay", lat: 10.2512, lng: -67.5908, zone: "Maracay · Av. Bolívar" },
+    { name: "C.C. Estación Central", lat: 10.2517, lng: -67.6036, zone: "Maracay · Centro" },
+    { name: "C.C. Parque Los Aviadores (Palo Negro)", lat: 10.1895, lng: -67.5471, zone: "Mun. Libertador · Palo Negro" },
+    { name: "C.C. La Morita / Diga Center", lat: 10.2289, lng: -67.5295, zone: "Mun. Mariño · La Morita" },
+    { name: "Hospital Central de Maracay (HCM)", lat: 10.2646, lng: -67.5829, zone: "Maracay · La Floresta" },
+    { name: "UCV Campus Maracay (Agronomía / Veterinaria)", lat: 10.2722, lng: -67.6114, zone: "El Limón · Av. Universidad" },
+    { name: "Terminal Central de Maracay", lat: 10.2412, lng: -67.5973, zone: "Maracay · Centro Sur" },
+    { name: "Plaza Bolívar de Maracay", lat: 10.2528, lng: -67.6004, zone: "Maracay · Centro" },
     { name: "C.C. Galería Plaza (Zona Gratuita)", lat: 10.25219, lng: -67.60662, zone: "Zona Gratuita" },
     { name: "Colegio República de México (Zona Gratuita)", lat: 10.25195, lng: -67.60521, zone: "Zona Gratuita" },
-    { name: "C.C. Mariño Plaza (Turmero)", lat: 10.2292, lng: -67.4735, zone: "Turmero" },
-    { name: "C.C. Star Center (Cagua)", lat: 10.1887, lng: -67.4565, zone: "Cagua" },
-    { name: "C.C. Palma Center (La Victoria)", lat: 10.2266, lng: -67.3358, zone: "La Victoria" }
+    { name: "C.C. Mariño Plaza (Turmero)", lat: 10.2292, lng: -67.4735, zone: "Mun. Santiago Mariño · Turmero" },
+    { name: "C.C. Star Center (Cagua)", lat: 10.1887, lng: -67.4565, zone: "Mun. Sucre · Cagua" },
+    { name: "C.C. Cagua / Plaza Sucre (Cagua)", lat: 10.1863, lng: -67.4593, zone: "Mun. Sucre · Cagua" },
+    { name: "C.C. Palma Center (La Victoria)", lat: 10.2266, lng: -67.3358, zone: "Mun. Ribas · La Victoria" },
+    { name: "C.C. Morichal (La Victoria)", lat: 10.2248, lng: -67.3315, zone: "Mun. Ribas · La Victoria" },
+    { name: "Encrucijada de Turmero / Cagua", lat: 10.2055, lng: -67.4628, zone: "Eje Turmero–Cagua" }
   ];
 
-  // Zonas clave de todo el Estado Aragua con coordenadas reales
+  // Base geográfica completa de los 18 municipios, parroquias y urbanizaciones del Estado Aragua
   const ARAGUA_ZONES = [
-    { name: "C.C. Galería Plaza (Gratis)", lat: 10.25219, lng: -67.60662, free: true, group: "Gratis" },
-    { name: "Colegio República de México (Gratis)", lat: 10.25195, lng: -67.60521, free: true, group: "Gratis" },
-    { name: "Parque Aragua / Centro", lat: 10.2478, lng: -67.5955, group: "Maracay" },
-    { name: "La Soledad", lat: 10.2641, lng: -67.5898, group: "Maracay" },
-    { name: "Base Aragua", lat: 10.2588, lng: -67.5822, group: "Maracay" },
-    { name: "Las Delicias", lat: 10.2815, lng: -67.5754, group: "Maracay" },
-    { name: "San Jacinto", lat: 10.2564, lng: -67.5720, group: "Maracay" },
-    { name: "El Limón", lat: 10.3035, lng: -67.6305, group: "Maracay" },
-    { name: "Caña de Azúcar", lat: 10.2852, lng: -67.6382, group: "Maracay" },
-    { name: "La Morita", lat: 10.2295, lng: -67.5358, group: "Maracay" },
-    { name: "Santa Rita", lat: 10.2072, lng: -67.5568, group: "Aragua" },
-    { name: "Palo Negro", lat: 10.1735, lng: -67.5419, group: "Aragua" },
-    { name: "Turmero", lat: 10.2286, lng: -67.4742, group: "Aragua" },
-    { name: "Cagua", lat: 10.1863, lng: -67.4593, group: "Aragua" },
-    { name: "Santa Cruz de Aragua", lat: 10.1820, lng: -67.5085, group: "Aragua" },
-    { name: "San Mateo", lat: 10.2131, lng: -67.4236, group: "Aragua" },
-    { name: "La Victoria", lat: 10.2278, lng: -67.3312, group: "Aragua" },
-    { name: "Villa de Cura", lat: 10.0386, lng: -67.4894, group: "Aragua" },
-    { name: "Choroní", lat: 10.4872, lng: -67.6114, group: "Costa / Montaña" },
-    { name: "Colonia Tovar", lat: 10.4063, lng: -67.2896, group: "Costa / Montaña" }
+    // 1. ZONA GRATUITA
+    { name: "C.C. Galería Plaza (Entrega Gratis)", lat: 10.25219, lng: -67.60662, free: true, group: "✨ Zona Gratuita ($0.00)" },
+    { name: "Colegio República de México (Entrega Gratis)", lat: 10.25195, lng: -67.60521, free: true, group: "✨ Zona Gratuita ($0.00)" },
+
+    // 2. MARACAY NORTE — LAS DELICIAS (Mun. Girardot)
+    { name: "Las Delicias (Av. Principal)", lat: 10.2815, lng: -67.5754, group: "Maracay Norte · Las Delicias" },
+    { name: "Base Aragua", lat: 10.2588, lng: -67.5822, group: "Maracay Norte · Las Delicias" },
+    { name: "La Floresta", lat: 10.2642, lng: -67.5855, group: "Maracay Norte · Las Delicias" },
+    { name: "La Soledad", lat: 10.2641, lng: -67.5898, group: "Maracay Norte · Las Delicias" },
+    { name: "El Castaño", lat: 10.3042, lng: -67.5625, group: "Maracay Norte · Las Delicias" },
+    { name: "Palmarito", lat: 10.3118, lng: -67.5610, group: "Maracay Norte · Las Delicias" },
+    { name: "Urb. Andrés Bello", lat: 10.2736, lng: -67.5825, group: "Maracay Norte · Las Delicias" },
+    { name: "Cantarrana", lat: 10.2855, lng: -67.5821, group: "Maracay Norte · Las Delicias" },
+    { name: "El Toro", lat: 10.2882, lng: -67.5759, group: "Maracay Norte · Las Delicias" },
+    { name: "Los Naranjos", lat: 10.2920, lng: -67.5720, group: "Maracay Norte · Las Delicias" },
+    { name: "La Cooperativa", lat: 10.2768, lng: -67.5685, group: "Maracay Norte · Las Delicias" },
+    { name: "Ciudad Jardín", lat: 10.2708, lng: -67.5742, group: "Maracay Norte · Las Delicias" },
+    { name: "La Pedrera", lat: 10.2818, lng: -67.5628, group: "Maracay Norte · Las Delicias" },
+    { name: "Barrio Sucre", lat: 10.2742, lng: -67.5751, group: "Maracay Norte · Las Delicias" },
+    { name: "Camoruco / Colinas de Camburito", lat: 10.2968, lng: -67.5665, group: "Maracay Norte · Las Delicias" },
+    { name: "Ojo de Agua / Corozal", lat: 10.3185, lng: -67.5582, group: "Maracay Norte · Las Delicias" },
+
+    // 3. MARACAY CENTRO Y ESTE (Mun. Girardot)
+    { name: "Casco Central de Maracay", lat: 10.2512, lng: -67.6012, group: "Maracay Centro y Este" },
+    { name: "Calicanto", lat: 10.2590, lng: -67.5985, group: "Maracay Centro y Este" },
+    { name: "San Jacinto", lat: 10.2564, lng: -67.5720, group: "Maracay Centro y Este" },
+    { name: "Parque Aragua", lat: 10.2478, lng: -67.5955, group: "Maracay Centro y Este" },
+    { name: "San José", lat: 10.2475, lng: -67.5845, group: "Maracay Centro y Este" },
+    { name: "Piñonal (Sectores I–IV)", lat: 10.2430, lng: -67.5750, group: "Maracay Centro y Este" },
+    { name: "Las Acacias", lat: 10.2422, lng: -67.5818, group: "Maracay Centro y Este" },
+    { name: "Urb. Girardot / El Trébol", lat: 10.2535, lng: -67.5872, group: "Maracay Centro y Este" },
+    { name: "Montaña Fresca", lat: 10.2525, lng: -67.5565, group: "Maracay Centro y Este" },
+    { name: "San Carlos", lat: 10.2392, lng: -67.5662, group: "Maracay Centro y Este" },
+    { name: "La Esmeralda", lat: 10.2470, lng: -67.5648, group: "Maracay Centro y Este" },
+    { name: "Los Samanes", lat: 10.2285, lng: -67.5862, group: "Maracay Centro y Este" },
+
+    // 4. MARACAY SUR Y OESTE (Mun. Girardot)
+    { name: "Fundación Mendoza", lat: 10.2312, lng: -67.5878, group: "Maracay Sur y Oeste" },
+    { name: "Santa Ana", lat: 10.2410, lng: -67.6032, group: "Maracay Sur y Oeste" },
+    { name: "Santa Rosa", lat: 10.2462, lng: -67.6085, group: "Maracay Sur y Oeste" },
+    { name: "Los Caobos", lat: 10.2485, lng: -67.6145, group: "Maracay Sur y Oeste" },
+    { name: "La Esperanza", lat: 10.2528, lng: -67.6168, group: "Maracay Sur y Oeste" },
+    { name: "La Democracia", lat: 10.2562, lng: -67.6185, group: "Maracay Sur y Oeste" },
+    { name: "San Miguel", lat: 10.2508, lng: -67.6212, group: "Maracay Sur y Oeste" },
+    { name: "Alayón / El Milagro", lat: 10.2448, lng: -67.6152, group: "Maracay Sur y Oeste" },
+    { name: "Barrio El Carmen / Lourdes / Libertad", lat: 10.2375, lng: -67.5965, group: "Maracay Sur y Oeste" },
+    { name: "Campo Alegre / Las Vegas", lat: 10.2305, lng: -67.6005, group: "Maracay Sur y Oeste" },
+    { name: "Aguacatal I y II", lat: 10.2248, lng: -67.6052, group: "Maracay Sur y Oeste" },
+    { name: "Brisas del Lago", lat: 10.2355, lng: -67.6190, group: "Maracay Sur y Oeste" },
+    { name: "San Vicente / Los Tubos", lat: 10.2442, lng: -67.6415, group: "Maracay Sur y Oeste" },
+    { name: "La Cabrera (Raúl Leoni)", lat: 10.2540, lng: -67.6695, group: "Maracay Sur y Oeste" },
+
+    // 5. EL LIMÓN Y CAÑA DE AZÚCAR (Mun. Mario Briceño Iragorry)
+    { name: "El Limón (Casco Central)", lat: 10.3035, lng: -67.6305, group: "Mun. Mario Briceño Iragorry" },
+    { name: "Caña de Azúcar (Sectores 1–10)", lat: 10.2852, lng: -67.6382, group: "Mun. Mario Briceño Iragorry" },
+    { name: "El Paseo", lat: 10.2962, lng: -67.6258, group: "Mun. Mario Briceño Iragorry" },
+    { name: "Mata Seca", lat: 10.3095, lng: -67.6352, group: "Mun. Mario Briceño Iragorry" },
+    { name: "El Piñal (Norte y Sur)", lat: 10.3125, lng: -67.6265, group: "Mun. Mario Briceño Iragorry" },
+    { name: "Arias Blanco / La Cruz", lat: 10.2995, lng: -67.6340, group: "Mun. Mario Briceño Iragorry" },
+    { name: "Valle Verde / Brisas del Limón", lat: 10.3065, lng: -67.6215, group: "Mun. Mario Briceño Iragorry" },
+    { name: "La Coromoto / José Félix Ribas (MBI)", lat: 10.2785, lng: -67.6355, group: "Mun. Mario Briceño Iragorry" },
+
+    // 6. SANTA RITA Y PARAPARAL (Mun. Francisco Linares Alcántara)
+    { name: "Santa Rita (Centro)", lat: 10.2072, lng: -67.5568, group: "Mun. Francisco Linares Alcántara" },
+    { name: "Paraparal (Mons. Feliciano González)", lat: 10.2015, lng: -67.5712, group: "Mun. Francisco Linares Alcántara" },
+    { name: "Francisco de Miranda", lat: 10.2145, lng: -67.5622, group: "Mun. Francisco Linares Alcántara" },
+    { name: "Coropo / La Morita II", lat: 10.2165, lng: -67.5425, group: "Mun. Francisco Linares Alcántara" },
+
+    // 7. PALO NEGRO (Mun. Libertador)
+    { name: "Palo Negro (Centro)", lat: 10.1735, lng: -67.5419, group: "Mun. Libertador · Palo Negro" },
+    { name: "San Martín de Porres", lat: 10.1815, lng: -67.5495, group: "Mun. Libertador · Palo Negro" },
+    { name: "La Pica / Los Hornos", lat: 10.1652, lng: -67.5345, group: "Mun. Libertador · Palo Negro" },
+    { name: "La Ovallera / Los Aviadores", lat: 10.1920, lng: -67.5512, group: "Mun. Libertador · Palo Negro" },
+
+    // 8. TURMERO (Mun. Santiago Mariño)
+    { name: "Turmero (Centro)", lat: 10.2286, lng: -67.4742, group: "Mun. Santiago Mariño · Turmero" },
+    { name: "La Morita I", lat: 10.2295, lng: -67.5358, group: "Mun. Santiago Mariño · Turmero" },
+    { name: "Samán de Güere", lat: 10.2275, lng: -67.5082, group: "Mun. Santiago Mariño · Turmero" },
+    { name: "Rosario de Paya / Payita", lat: 10.2485, lng: -67.4725, group: "Mun. Santiago Mariño · Turmero" },
+    { name: "Arévalo Aponte / La Julia", lat: 10.2242, lng: -67.4935, group: "Mun. Santiago Mariño · Turmero" },
+    { name: "Valle Lindo (Turmero)", lat: 10.2335, lng: -67.4685, group: "Mun. Santiago Mariño · Turmero" },
+    { name: "Chuao (Pueblo Costero)", lat: 10.4935, lng: -67.5275, group: "Mun. Santiago Mariño · Turmero" },
+
+    // 9. CAGUA Y SANTA CRUZ (Mun. Sucre y Mun. José Ángel Lamas)
+    { name: "Cagua (Centro)", lat: 10.1863, lng: -67.4593, group: "Mun. Sucre (Cagua) y Lamas (Sta. Cruz)" },
+    { name: "Corinsa / Prados de la Encrucijada", lat: 10.1982, lng: -67.4565, group: "Mun. Sucre (Cagua) y Lamas (Sta. Cruz)" },
+    { name: "La Ciudadela / Tamborito (Cagua)", lat: 10.1795, lng: -67.4525, group: "Mun. Sucre (Cagua) y Lamas (Sta. Cruz)" },
+    { name: "Bella Vista (Cagua)", lat: 10.1558, lng: -67.4685, group: "Mun. Sucre (Cagua) y Lamas (Sta. Cruz)" },
+    { name: "Santa Cruz de Aragua (Centro)", lat: 10.1820, lng: -67.5085, group: "Mun. Sucre (Cagua) y Lamas (Sta. Cruz)" },
+    { name: "Corocito (Santa Cruz)", lat: 10.1755, lng: -67.5150, group: "Mun. Sucre (Cagua) y Lamas (Sta. Cruz)" },
+
+    // 10. EJE ESTE (Bolívar, José Félix Ribas, Revenga, Santos Michelena)
+    { name: "San Mateo (Mun. Bolívar)", lat: 10.2131, lng: -67.4236, group: "Eje Este de Aragua" },
+    { name: "La Victoria Centro (Mun. Ribas)", lat: 10.2278, lng: -67.3312, group: "Eje Este de Aragua" },
+    { name: "La Mora / Las Mercedes (La Victoria)", lat: 10.2385, lng: -67.3375, group: "Eje Este de Aragua" },
+    { name: "Zuata (La Victoria)", lat: 10.1935, lng: -67.3925, group: "Eje Este de Aragua" },
+    { name: "Las Guacamayas / Pao de Zárate", lat: 10.1765, lng: -67.3145, group: "Eje Este de Aragua" },
+    { name: "El Consejo (Mun. Revenga)", lat: 10.2386, lng: -67.2728, group: "Eje Este de Aragua" },
+    { name: "Las Tejerías (Mun. Santos Michelena)", lat: 10.2333, lng: -67.1833, group: "Eje Este de Aragua" },
+    { name: "Tiara (Mun. Santos Michelena)", lat: 10.1365, lng: -67.1520, group: "Eje Este de Aragua" },
+
+    // 11. VILLA DE CURA Y SUR DE ARAGUA (Zamora, San Sebastián, San Casimiro, Camatagua, Urdaneta)
+    { name: "Villa de Cura (Mun. Zamora)", lat: 10.0386, lng: -67.4894, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Magdaleno (Mun. Zamora)", lat: 10.1195, lng: -67.6145, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "San Francisco de Asís (Zamora)", lat: 10.0725, lng: -67.5375, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Valles de Tucutunemo", lat: 10.0485, lng: -67.4325, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "San Sebastián de los Reyes", lat: 9.9406, lng: -67.1692, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "San Casimiro", lat: 9.9964, lng: -67.0139, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Güiripa / Valle Morín (San Casimiro)", lat: 9.9780, lng: -66.9685, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Camatagua", lat: 9.8194, lng: -66.8642, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Carmen de Cura (Camatagua)", lat: 9.7580, lng: -66.9210, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Barbacoas (Mun. Urdaneta)", lat: 9.4822, lng: -66.9761, group: "Sur de Aragua (Zamora y Sur)" },
+    { name: "Taguay / San Francisco de Cara", lat: 9.6120, lng: -66.9125, group: "Sur de Aragua (Zamora y Sur)" },
+
+    // 12. COSTA Y MONTAÑA (Choroní, Ocumare de la Costa de Oro, Colonia Tovar)
+    { name: "Choroní (Pueblo)", lat: 10.4872, lng: -67.6114, group: "Costa y Montaña de Aragua" },
+    { name: "Puerto Colombia / Playa Grande", lat: 10.5065, lng: -67.6062, group: "Costa y Montaña de Aragua" },
+    { name: "Ocumare de la Costa", lat: 10.4861, lng: -67.7725, group: "Costa y Montaña de Aragua" },
+    { name: "El Playón / Bahía de Cata", lat: 10.4935, lng: -67.7435, group: "Costa y Montaña de Aragua" },
+    { name: "Cuyagua", lat: 10.4895, lng: -67.7055, group: "Costa y Montaña de Aragua" },
+    { name: "La Colonia Tovar (Mun. Tovar)", lat: 10.4063, lng: -67.2896, group: "Costa y Montaña de Aragua" }
   ];
 
   const mapContainer = document.getElementById("araguaMap");
   if (!mapContainer) return;
 
-  // Límites del Estado Aragua
-  const araguaBounds = L.latLngBounds([9.80, -67.95], [10.58, -66.95]);
+  // Límites completos de los 18 municipios del Estado Aragua (desde Barbacoas al sur hasta Choroní/Ocumare al norte y Las Tejerías al este)
+  const araguaBounds = L.latLngBounds([9.35, -67.95], [10.60, -66.70]);
 
   const map = L.map("araguaMap", {
     center: FREE_CENTER,
     zoom: 15,
-    minZoom: 9,
+    minZoom: 8,
     maxZoom: 18,
     maxBounds: araguaBounds,
     maxBoundsViscosity: 0.75
@@ -225,10 +330,13 @@
       eta = "50–75 min (Cagua / San Mateo / Santa Cruz)";
     } else if (roadKm <= 45.0) {
       costUsd = 6.0;
-      eta = "Mismo día / encomienda (La Victoria / Villa de Cura)";
+      eta = "Mismo día / encomienda (La Victoria / Villa de Cura / El Consejo)";
+    } else if (roadKm <= 75.0) {
+      costUsd = 8.0;
+      eta = "Envío programado o MRW (Las Tejerías / Choroní / Ocumare / Colonia Tovar)";
     } else {
-      costUsd = 8.5;
-      eta = "Envío programado / MRW (Costa o Montaña Aragua)";
+      costUsd = 9.5;
+      eta = "Encomienda regional / MRW (Sur de Aragua: San Sebastián / San Casimiro / Camatagua / Barbacoas)";
     }
 
     return {
@@ -345,13 +453,22 @@
     renderQuotePanel();
   }
 
-  // Poblar selector rápido de todo Aragua
+  // Poblar selector rápido agrupado por los 18 municipios y zonas de todo el Estado Aragua
   if (quickAraguaSelect) {
+    const groups = [...new Set(ARAGUA_ZONES.map((z) => z.group))];
+    const groupedHtml = groups
+      .map((g) => {
+        const opts = ARAGUA_ZONES.map((z, idx) => ({ z, idx }))
+          .filter((x) => x.z.group === g)
+          .map((x) => `<option value="${x.idx}">${x.z.name}</option>`)
+          .join("");
+        return `<optgroup label="${g}">${opts}</optgroup>`;
+      })
+      .join("");
+
     quickAraguaSelect.innerHTML =
-      `<option value="">— Elegir zona o municipio de Aragua —</option>` +
-      ARAGUA_ZONES.map(
-        (z, idx) => `<option value="${idx}">${z.group}: ${z.name}</option>`
-      ).join("");
+      `<option value="">— Elegir entre 95+ zonas de los 18 municipios de Aragua —</option>` +
+      groupedHtml;
 
     quickAraguaSelect.addEventListener("change", () => {
       const idx = quickAraguaSelect.value;
@@ -376,7 +493,7 @@
 
   if (btnFocusAragua) {
     btnFocusAragua.addEventListener("click", () => {
-      map.flyTo([10.22, -67.51], 10, { duration: 0.8 });
+      map.flyTo([10.06, -67.35], 9, { duration: 0.8 });
     });
   }
 
