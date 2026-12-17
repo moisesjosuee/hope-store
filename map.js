@@ -20,30 +20,46 @@
     [10.25070, -67.60785]
   ];
 
-  // Lugares / puntos de referencia exactos muy buscados en Maracay y Aragua
+  // Centros Comerciales y Puntos de Interés visibles en el mapa (estilo Google Maps)
   const ARAGUA_LANDMARKS = [
-    { name: "C.C. Las Américas / Parque Las Américas (Las Delicias)", lat: 10.2738, lng: -67.5792, zone: "Maracay · Las Delicias" },
-    { name: "C.C. Paseo Las Delicias I y II", lat: 10.2775, lng: -67.5778, zone: "Maracay · Las Delicias" },
-    { name: "C.C. Hyper Jumbo Mall", lat: 10.2496, lng: -67.5892, zone: "Maracay · Av. Casanova Godoy" },
-    { name: "C.C. Parque Aragua", lat: 10.2478, lng: -67.5955, zone: "Maracay · Parque Aragua" },
-    { name: "C.C. Maracay Plaza", lat: 10.2415, lng: -67.5894, zone: "Maracay · Av. Bermúdez" },
-    { name: "C.C. Global", lat: 10.2580, lng: -67.5931, zone: "Maracay · Av. Bolívar Este" },
-    { name: "C.C. Unicentro Maracay", lat: 10.2512, lng: -67.5908, zone: "Maracay · Av. Bolívar" },
-    { name: "C.C. Estación Central", lat: 10.2517, lng: -67.6036, zone: "Maracay · Centro" },
-    { name: "C.C. Parque Los Aviadores (Palo Negro)", lat: 10.1895, lng: -67.5471, zone: "Mun. Libertador · Palo Negro" },
-    { name: "C.C. La Morita / Diga Center", lat: 10.2289, lng: -67.5295, zone: "Mun. Mariño · La Morita" },
-    { name: "Hospital Central de Maracay (HCM)", lat: 10.2646, lng: -67.5829, zone: "Maracay · La Floresta" },
-    { name: "UCV Campus Maracay (Agronomía / Veterinaria)", lat: 10.2722, lng: -67.6114, zone: "El Limón · Av. Universidad" },
-    { name: "Terminal Central de Maracay", lat: 10.2412, lng: -67.5973, zone: "Maracay · Centro Sur" },
-    { name: "Plaza Bolívar de Maracay", lat: 10.2528, lng: -67.6004, zone: "Maracay · Centro" },
-    { name: "C.C. Galería Plaza (Zona Gratuita)", lat: 10.25219, lng: -67.60662, zone: "Zona Gratuita" },
-    { name: "Colegio República de México (Zona Gratuita)", lat: 10.25195, lng: -67.60521, zone: "Zona Gratuita" },
-    { name: "C.C. Mariño Plaza (Turmero)", lat: 10.2292, lng: -67.4735, zone: "Mun. Santiago Mariño · Turmero" },
-    { name: "C.C. Star Center (Cagua)", lat: 10.1887, lng: -67.4565, zone: "Mun. Sucre · Cagua" },
-    { name: "C.C. Cagua / Plaza Sucre (Cagua)", lat: 10.1863, lng: -67.4593, zone: "Mun. Sucre · Cagua" },
-    { name: "C.C. Palma Center (La Victoria)", lat: 10.2266, lng: -67.3358, zone: "Mun. Ribas · La Victoria" },
-    { name: "C.C. Morichal (La Victoria)", lat: 10.2248, lng: -67.3315, zone: "Mun. Ribas · La Victoria" },
-    { name: "Encrucijada de Turmero / Cagua", lat: 10.2055, lng: -67.4628, zone: "Eje Turmero–Cagua" }
+    // Centros Comerciales de Maracay
+    { name: "C.C. Galería Plaza (Zona Gratuita)", lat: 10.25219, lng: -67.60662, zone: "Centro de Maracay · Zona Gratuita", kind: "mall", free: true },
+    { name: "C.C. Las Américas / Parque Las Américas", lat: 10.2738, lng: -67.5792, zone: "Maracay · Av. Las Delicias", kind: "mall" },
+    { name: "C.C. Hyper Jumbo Mall", lat: 10.2496, lng: -67.5892, zone: "Maracay · Av. Casanova Godoy / Fuerzas Aéreas", kind: "mall" },
+    { name: "C.C. Parque Aragua", lat: 10.2478, lng: -67.5955, zone: "Maracay · Av. Bolívar / Parque Aragua", kind: "mall" },
+    { name: "Gran Bazar Maracay", lat: 10.2489, lng: -67.6068, zone: "Maracay · Av. Constitución (Centro)", kind: "mall" },
+    { name: "C.C. Global", lat: 10.2580, lng: -67.5931, zone: "Maracay · Base Aragua / Av. Bolívar", kind: "mall" },
+    { name: "C.C. Maracay Plaza", lat: 10.2415, lng: -67.5894, zone: "Maracay · Av. Bermúdez", kind: "mall" },
+    { name: "C.C. Los Próceres (IPSFA)", lat: 10.2554, lng: -67.5784, zone: "Maracay · La Placera / Av. Casanova Godoy", kind: "mall" },
+    { name: "C.C. Paseo Las Delicias I y II", lat: 10.2775, lng: -67.5778, zone: "Maracay · Av. Las Delicias", kind: "mall" },
+    { name: "C.C. Unicentro Maracay", lat: 10.2512, lng: -67.5908, zone: "Maracay · Av. Bolívar", kind: "mall" },
+    { name: "C.C. Estación Central", lat: 10.2517, lng: -67.6036, zone: "Maracay · Centro", kind: "mall" },
+    { name: "C.C. Pacífico", lat: 10.2529, lng: -67.6048, zone: "Maracay · Av. Bolívar Centro", kind: "mall" },
+    { name: "C.C. Regional", lat: 10.2498, lng: -67.5752, zone: "Maracay · Av. Casanova Godoy", kind: "mall" },
+    { name: "C.C. Paseo El Limón", lat: 10.3018, lng: -67.6285, zone: "El Limón · Av. Caracas", kind: "mall" },
+
+    // Centros Comerciales de Palo Negro, La Morita, Turmero, Cagua y La Victoria
+    { name: "C.C. Parque Los Aviadores", lat: 10.1895, lng: -67.5471, zone: "Palo Negro · Autopista Los Aviadores", kind: "mall" },
+    { name: "C.C. Adonai Plaza", lat: 10.1758, lng: -67.5432, zone: "Palo Negro · Centro", kind: "mall" },
+    { name: "C.C. Diga Center / La Morita", lat: 10.2289, lng: -67.5295, zone: "La Morita · Av. Intercomunal", kind: "mall" },
+    { name: "C.C. Mariño Plaza", lat: 10.2292, lng: -67.4735, zone: "Turmero · Centro", kind: "mall" },
+    { name: "C.C. Sigo Turmero", lat: 10.2268, lng: -67.4820, zone: "Turmero · Av. Intercomunal", kind: "mall" },
+    { name: "C.C. Star Center", lat: 10.1887, lng: -67.4565, zone: "Cagua · Calle Cajigal / Sabana Larga", kind: "mall" },
+    { name: "C.C. Cagua / Plaza Sucre", lat: 10.1863, lng: -67.4593, zone: "Cagua · Centro", kind: "mall" },
+    { name: "C.C. Central Madeirense / MultiMax Cagua", lat: 10.1945, lng: -67.4538, zone: "Cagua · Zona Industrial Santa Rosalía", kind: "mall" },
+    { name: "C.C. Morichal", lat: 10.2248, lng: -67.3315, zone: "La Victoria · Centro", kind: "mall" },
+    { name: "C.C. Palma Center", lat: 10.2266, lng: -67.3358, zone: "La Victoria · Av. Francisco de Loreto", kind: "mall" },
+    { name: "C.C. La Victoria", lat: 10.2279, lng: -67.3302, zone: "La Victoria · Centro", kind: "mall" },
+
+    // Puntos de Referencia, Hospitales, Universidades y Terminales
+    { name: "Colegio República de México (Zona Gratuita)", lat: 10.25195, lng: -67.60521, zone: "Centro de Maracay · Zona Gratuita", kind: "landmark", free: true },
+    { name: "Hospital Central de Maracay (HCM)", lat: 10.2646, lng: -67.5829, zone: "Maracay · La Floresta", kind: "health" },
+    { name: "Clínica Lugo", lat: 10.2624, lng: -67.5905, zone: "Maracay · La Soledad / Av. 19 de Abril", kind: "health" },
+    { name: "UCV Campus Maracay", lat: 10.2722, lng: -67.6114, zone: "El Limón · Av. Universidad", kind: "edu" },
+    { name: "UBA (Univ. Bicentenaria de Aragua)", lat: 10.2278, lng: -67.5152, zone: "San Joaquín de Turmero", kind: "edu" },
+    { name: "Terminal Central de Maracay", lat: 10.2412, lng: -67.5973, zone: "Maracay · Centro Sur", kind: "transit" },
+    { name: "Plaza Bolívar de Maracay", lat: 10.2528, lng: -67.6004, zone: "Maracay · Centro", kind: "landmark" },
+    { name: "Encrucijada de Turmero / Cagua", lat: 10.2055, lng: -67.4628, zone: "Eje Turmero–Cagua", kind: "transit" }
   ];
 
   // Base geográfica completa de los 18 municipios, parroquias y urbanizaciones del Estado Aragua
@@ -186,28 +202,77 @@
     maxBoundsViscosity: 0.75
   });
 
-  // Capas de mapa compatibles con file:// y producción (sin bloqueo 403 de OSM)
-  const streetsLayer = L.tileLayer(
+  // Capas de mapa estilo Google Maps (Calles + Comercios, Voyager y Satélite Híbrido con etiquetas)
+  const detailedStreetsLayer = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 19,
+      attribution: "Tiles &copy; Esri · Hope Store Aragua"
+    }
+  ).addTo(map);
+
+  const voyagerLayer = L.tileLayer(
     "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
     {
       subdomains: "abcd",
       maxZoom: 20,
       attribution: "&copy; OpenStreetMap &copy; CARTO · Hope Store Aragua"
     }
-  ).addTo(map);
-
-  const satelliteLayer = L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {
-      maxZoom: 19,
-      attribution: "Tiles &copy; Esri · Hope Store Aragua"
-    }
   );
+
+  const satelliteHybridLayer = L.layerGroup([
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, attribution: "Tiles &copy; Esri" }
+    ),
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19 }
+    )
+  ]);
+
+  // Capa interactiva de Centros Comerciales y Puntos Clave de Aragua directamente sobre el mapa
+  const poiLayer = L.layerGroup().addTo(map);
+
+  const POI_ICONS = {
+    mall: "🛍️",
+    health: "🏥",
+    edu: "🎓",
+    transit: "🚌",
+    landmark: "⭐"
+  };
+
+  ARAGUA_LANDMARKS.forEach((place) => {
+    if (place.free) return; // Galería Plaza y Colegio Rep. de México ya tienen sus pines verdes GP y RM
+    const emoji = POI_ICONS[place.kind] || "📍";
+    const marker = L.marker([place.lat, place.lng], {
+      icon: L.divIcon({
+        className: "poi-marker-wrap",
+        html: `<div class="poi-pill" title="${place.name}"><span>${emoji}</span><em>${place.name.replace("C.C. ", "")}</em></div>`,
+        iconSize: [140, 26],
+        iconAnchor: [14, 13]
+      })
+    });
+
+    marker.on("click", (ev) => {
+      L.DomEvent.stopPropagation(ev);
+      if (exactReferenceInput) exactReferenceInput.value = place.name;
+      selectLocation(place.lat, place.lng, place.name, 16);
+    });
+
+    marker.addTo(poiLayer);
+  });
 
   L.control
     .layers(
-      { "Mapa Calles": streetsLayer, "Vista Satélite": satelliteLayer },
-      null,
+      {
+        "🗺️ Mapa Detallado (Calles y POIs)": detailedStreetsLayer,
+        "✨ Mapa Minimalista": voyagerLayer,
+        "🛰️ Satélite + Etiquetas": satelliteHybridLayer
+      },
+      {
+        "🛍️ Centros Comerciales y Puntos": poiLayer
+      },
       { position: "topright" }
     )
     .addTo(map);
@@ -453,28 +518,44 @@
     renderQuotePanel();
   }
 
-  // Poblar selector rápido agrupado por los 18 municipios y zonas de todo el Estado Aragua
+  // Poblar selector rápido agrupado por Centros Comerciales + los 18 municipios de Aragua
   if (quickAraguaSelect) {
+    const mallsOpts = ARAGUA_LANDMARKS.filter((l) => l.kind === "mall")
+      .map((m, idx) => `<option value="mall:${idx}">${m.name} — ${m.zone}</option>`)
+      .join("");
+
     const groups = [...new Set(ARAGUA_ZONES.map((z) => z.group))];
     const groupedHtml = groups
       .map((g) => {
         const opts = ARAGUA_ZONES.map((z, idx) => ({ z, idx }))
           .filter((x) => x.z.group === g)
-          .map((x) => `<option value="${x.idx}">${x.z.name}</option>`)
+          .map((x) => `<option value="zone:${x.idx}">${x.z.name}</option>`)
           .join("");
         return `<optgroup label="${g}">${opts}</optgroup>`;
       })
       .join("");
 
     quickAraguaSelect.innerHTML =
-      `<option value="">— Elegir entre 95+ zonas de los 18 municipios de Aragua —</option>` +
+      `<option value="">— Elegir Centro Comercial o zona de los 18 municipios —</option>` +
+      `<optgroup label="🛍️ Centros Comerciales de Aragua">${mallsOpts}</optgroup>` +
       groupedHtml;
 
     quickAraguaSelect.addEventListener("change", () => {
-      const idx = quickAraguaSelect.value;
-      if (idx === "") return;
-      const z = ARAGUA_ZONES[Number(idx)];
-      selectLocation(z.lat, z.lng, z.name, z.free ? 16 : 13);
+      const val = quickAraguaSelect.value;
+      if (!val) return;
+      const [type, rawIdx] = val.split(":");
+      const idx = Number(rawIdx);
+      if (type === "mall") {
+        const malls = ARAGUA_LANDMARKS.filter((l) => l.kind === "mall");
+        const m = malls[idx];
+        if (m) {
+          if (exactReferenceInput) exactReferenceInput.value = m.name;
+          selectLocation(m.lat, m.lng, m.name, 16);
+        }
+      } else {
+        const z = ARAGUA_ZONES[idx];
+        if (z) selectLocation(z.lat, z.lng, z.name, z.free ? 16 : 13);
+      }
     });
   }
 
