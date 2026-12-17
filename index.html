@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hope Store | Maquillaje RoseLab en Maracay &amp; Aragua</title>
+  <meta name="description" content="Hope Store — Distribuidora de maquillaje y skincare RoseLab en Maracay, Edo. Aragua. Precios en USD y Bolívares a tasa BCV, entrega gratis Galería Plaza – Colegio República de México y delivery a todo Aragua." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR: TASA OFICIAL BCV + ENTREGA GRATIS -->
+  <div class="top-bcv-bar">
+    <div class="container top-bcv-inner">
+      <div class="top-bcv-promo">
+        <span>✨ Entrega <strong>GRATIS</strong> en el centro de Maracay (Galería Plaza ↔ Colegio República de México)</span>
+      </div>
+      <div class="bcv-widget" title="Tasa oficial del Banco Central de Venezuela">
+        <span class="bcv-pill">BCV</span>
+        <span>1 USD = <strong id="bcvRateDisplay">Bs. 939,72</strong></span>
+        <button type="button" id="editBcvBtn" class="bcv-mini-btn" aria-label="Editar tasa BCV">Ajustar</button>
+        <button type="button" id="syncBcvBtn" class="bcv-mini-btn" aria-label="Sincronizar tasa BCV">↻</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR CON LOGO PROPIO SVG DE HOPE STORE -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Hope Store Inicio">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="22" cy="22" r="20.5" stroke="#9E4761" stroke-width="1.5" fill="#FDF3F5" />
+          <path d="M15 12.5V31.5M29 12.5V31.5M15 22H29" stroke="#9E4761" stroke-width="2.1" stroke-linecap="round" />
+          <path d="M22 14.2L23.1 17L25.9 18.1L23.1 19.2L22 22L20.9 19.2L18.1 18.1L20.9 17L22 14.2Z" fill="#C9976B" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">HOPE</span>
+          <span class="brand-sub">STORE · BEAUTY</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#entregas">Entregas &amp; Delivery</a>
+        <a href="#por-que-hope">Nosotros</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="openCartBtn" class="cart-trigger" aria-label="Abrir bolsa de compras">
+          <span>Bolsa</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO EDITORIAL -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Distribuidora Oficial RoseLab · Maracay, Edo. Aragua
+          </div>
+
+          <h1>Tu maquillaje favorito, <em>sin esperar envíos</em> y a tasa BCV.</h1>
+
+          <p class="hero-lead">
+            Encuentra labiales, bases, rubores, brochas y skincare de <strong>RoseLab Cosmetics</strong> con precios transparentes en <strong>USD y Bolívares (BCV)</strong>. Retira gratis entre <strong>Galería Plaza</strong> y el <strong>Colegio República de México</strong> o cotiza tu delivery en todo Aragua.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-rose">Ver catálogo disponible</a>
+            <a href="#entregas" class="btn btn-outline">Cotizar entrega en Aragua</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>Tasa BCV</strong>
+              <span>Conversión al instante</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div class="metric">
+              <strong>$0 Delivery</strong>
+              <span>Galería Plaza ↔ Rep. México</span>
+            </div>
+            <div class="metric-sep" aria-hidden="true"></div>
+            <div class="metric">
+              <strong>Todo Aragua</strong>
+              <span>Delivery a domicilio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img
+              src="assets/hero-hope.jpg"
+              alt="Colección de maquillaje y skincare distribuida por Hope Store en Maracay"
+            />
+          </div>
+          <div class="hero-floating">
+            <span class="floating-kicker">Stock real en Maracay</span>
+            <p>Cotiza tu pedido en dólares y bolívares antes de confirmar por WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS (CON BUSCADOR, FILTROS Y DOBLE MONEDA BCV) -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Catálogo Hope Store × RoseLab</span>
+          <h2>Elige tus favoritos y cotiza al instante</h2>
+          <p class="section-sub">
+            Todos los precios muestran el equivalente automático en bolívares según la tasa BCV activa.
+          </p>
+        </div>
+
+        <!-- Controles de búsqueda y filtro -->
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscar labial, corrector, rubor, brocha, skincare..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filtrar por categoría">
+            <!-- Generado dinámicamente por app.js -->
+          </div>
+        </div>
+
+        <!-- Grilla de productos -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Renderizado por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA DE ENTREGAS Y COTIZADOR DE DELIVERY (BASE V1 -> SE POTENCIA CON MAPA EN FASE 2) -->
+    <section id="entregas" class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Logística en el Estado Aragua</span>
+          <h2>Entregas gratis en el centro o delivery hasta tu puerta</h2>
+          <p class="section-sub">
+            Compara cuánto cuesta tu pedido retirando sin costo en nuestra zona estratégica frente a recibirlo con delivery.
+          </p>
+        </div>
+
+        <div class="delivery-cards-v1">
+          <article class="delivery-info-card featured-zone">
+            <span class="zone-badge free">Sin Delivery · $0.00</span>
+            <h3>Corredor Estratégico Centro de Maracay</h3>
+            <p>
+              Entregas personales totalmente gratuitas en el tramo desde el <strong>C.C. Galería Plaza</strong> (Av. Bolívar) hasta el <strong>Colegio República de México</strong>.
+            </p>
+            <ul class="zone-points">
+              <li>📍 Punto A: C.C. Galería Plaza (Av. Bolívar / Miranda)</li>
+              <li>📍 Punto B: Colegio República de México (Av. Bolívar)</li>
+              <li>⏱️ Coordinación inmediata por WhatsApp</li>
+            </ul>
+          </article>
+
+          <article class="delivery-info-card">
+            <span class="zone-badge paid">Delivery Aragua · Desde $2.00</span>
+            <h3>Cobertura en todo el Estado Aragua</h3>
+            <p>
+              Si estás fuera del rango gratuito del centro, te enviamos tu maquillaje con motorizado o encomienda local a cualquier zona de Aragua (Las Delicias, El Limón, Turmero, Cagua, La Victoria, Palo Negro y más).
+            </p>
+            <p class="branch-hint">
+              🗺️ <em>Próximo módulo (Fase 2 — rama <code>feature/mapa-aragua</code>): aquí integraremos el mapa interactivo de todo el Estado Aragua para tocar tu ubicación exacta y calcular el precio exacto.</em>
+            </p>
+          </article>
+        </div>
+
+        <!-- HOOK_MAPA_ARAGUA: Aquí se inyectará el Mapa Interactivo del Estado Aragua en la rama feature/mapa-aragua -->
+      </div>
+    </section>
+
+    <!-- POR QUÉ HOPE STORE -->
+    <section id="por-que-hope" class="section">
+      <div class="container">
+        <div class="pillars-grid">
+          <div class="pillar">
+            <span class="pillar-num">01</span>
+            <h3>Productos 100% Originales</h3>
+            <p>Distribuimos directamente líneas seleccionadas de RoseLab Cosmetics con control de calidad y frescura.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">02</span>
+            <h3>Transparencia Total en BCV</h3>
+            <p>Cotiza siempre el total exacto en USD y Bolívares a tasa oficial BCV antes de pagar por Pago Móvil o divisas.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03</span>
+            <h3>Asesoría de Tonos</h3>
+            <p>¿Dudando entre dos tonos de base o rubor? Te asesoramos directo por WhatsApp, Instagram o Facebook.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand-row">
+          <strong class="footer-title">HOPE STORE</strong>
+          <span class="footer-sub">Beauty &amp; Makeup · Aragua</span>
+        </div>
+        <p class="footer-copy">
+          Distribuidora de maquillaje y skincare RoseLab en Maracay, Estado Aragua. Entregas personales en Galería Plaza – Colegio República de México y delivery regional.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Zona Gratuita</h4>
+        <span>C.C. Galería Plaza</span>
+        <span>Av. Bolívar Centro</span>
+        <span>Colegio República de México</span>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pagos &amp; Moneda</h4>
+        <span>Divisas USD ($)</span>
+        <span>Pago Móvil a Tasa BCV</span>
+        <span id="footerBcvNote">Tasa activa: Bs. 939,72</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 Hope Store · Maracay, Estado Aragua, Venezuela.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER LATERAL DEL CARRITO Y COTIZADOR CON/SIN DELIVERY -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Tu bolsa de compras" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Tu Bolsa Hope Store</h3>
+        <span class="drawer-sub" id="drawerBcvLabel">Tasa BCV: Bs. 939,72</span>
+      </div>
+      <button type="button" id="closeCartBtn" class="icon-close" aria-label="Cerrar bolsa">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Renderizado dinámicamente -->
+    </div>
+
+    <div class="drawer-footer">
+      <!-- Selector rápido Sin Delivery vs Con Delivery -->
+      <div class="delivery-toggle-box">
+        <label class="delivery-option">
+          <input type="radio" name="deliveryMode" value="pickup" checked />
+          <div>
+            <strong>Sin Delivery ($0.00)</strong>
+            <span>Retiro Galería Plaza ↔ Col. Rep. de México</span>
+          </div>
+        </label>
+        <label class="delivery-option">
+          <input type="radio" name="deliveryMode" value="delivery" />
+          <div>
+            <strong>Con Delivery en Aragua</strong>
+            <select id="quickZoneSelect" class="quick-zone-select" aria-label="Seleccionar zona de Aragua">
+              <option value="2.00" data-zone="Maracay Urbano (Las Delicias / Base Aragua / Soledad)">Maracay Urbano (+$2.00)</option>
+              <option value="2.50" data-zone="El Limón / San Jacinto / La Morita">El Limón / San Jacinto / La Morita (+$2.50)</option>
+              <option value="3.50" data-zone="Turmero / Palo Negro / Santa Rita">Turmero / Palo Negro / Santa Rita (+$3.50)</option>
+              <option value="4.50" data-zone="Cagua / San Mateo / Santa Cruz">Cagua / San Mateo / Santa Cruz (+$4.50)</option>
+              <option value="6.00" data-zone="La Victoria / Villa de Cura / El Consejo">La Victoria / Villa de Cura (+$6.00)</option>
+            </select>
+          </div>
+        </label>
+      </div>
+
+      <!-- Comparativa clara en USD y Bs BCV -->
+      <div class="totals-box">
+        <div class="total-row">
+          <span>Subtotal productos</span>
+          <div class="dual-price">
+            <strong id="subtotalUsd">$0.00</strong>
+            <small id="subtotalBs">Bs. 0,00</small>
+          </div>
+        </div>
+        <div class="total-row">
+          <span id="deliveryLabelRow">Entrega (Zona Gratuita)</span>
+          <div class="dual-price">
+            <strong id="deliveryUsd">$0.00</strong>
+            <small id="deliveryBs">Bs. 0,00</small>
+          </div>
+        </div>
+        <div class="total-row grand-total">
+          <span>Total a pagar</span>
+          <div class="dual-price">
+            <strong id="grandTotalUsd">$0.00</strong>
+            <small id="grandTotalBs">Bs. 0,00</small>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="checkoutWaBtn" class="btn btn-rose btn-full">
+        Cotizar y pedir por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DETALLE DE PRODUCTO (REGISTRA EN QUÉ PRODUCTO SE DETUVO EL CLIENTE) -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button type="button" id="closeModalBtn" class="icon-close modal-close" aria-label="Cerrar detalle">✕</button>
+      <div class="modal-grid">
+        <div class="modal-img-wrap" id="modalImgWrap"></div>
+        <div class="modal-info">
+          <span class="modal-cat" id="modalProductCat"></span>
+          <h3 id="modalProductTitle"></h3>
+          <p id="modalProductDesc"></p>
+          <div class="modal-price-card">
+            <div>
+              <span class="price-label">Precio USD</span>
+              <strong class="modal-usd" id="modalProductUsd"></strong>
+            </div>
+            <div>
+              <span class="price-label">Equivalente BCV</span>
+              <strong class="modal-bs" id="modalProductBs"></strong>
+            </div>
+          </div>
+          <p class="modal-stock" id="modalProductStock"></p>
+          <button type="button" id="modalAddBtn" class="btn btn-rose btn-full">Agregar a mi bolsa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
