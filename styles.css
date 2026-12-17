@@ -1136,3 +1136,269 @@ button, input, select {
     max-width: 100%;
   }
 }
+
+/* =========================================================
+   MAPA INTERACTIVO DEL ESTADO ARAGUA (feature/mapa-aragua)
+   ========================================================= */
+.aragua-map-studio {
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.map-controls-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.map-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.map-select-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.map-select {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.map-quick-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-map-chip {
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-map-chip:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.btn-map-chip.free-chip {
+  background: var(--green-tint);
+  color: var(--green);
+  border-color: rgba(31, 122, 83, 0.28);
+}
+
+.map-layout-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.map-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#araguaMap {
+  width: 100%;
+  height: 430px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  z-index: 1;
+}
+
+.map-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.legend-dot.green {
+  background: #1f7a53;
+}
+
+.legend-dot.rose {
+  background: var(--rose);
+}
+
+.hope-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.hope-pin.free-pin {
+  background: #1f7a53;
+}
+
+.hope-pin.paid-pin {
+  background: var(--rose);
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+}
+
+.map-quote-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.map-status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+.map-status-badge.free {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.map-status-badge.paid {
+  background: var(--rose-tint);
+  color: var(--rose);
+}
+
+.map-quote-panel h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.map-distance {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.quote-cost-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.quote-cost-box span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.quote-cost-box strong {
+  display: block;
+  font-size: 1.65rem;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.quote-cost-box small {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.compare-card.highlight {
+  border-color: var(--rose);
+  background: var(--rose-tint);
+}
+
+.compare-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.compare-card strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.compare-card small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--rose);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.compare-card em {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+@media (max-width: 960px) {
+  .map-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #araguaMap {
+    height: 340px;
+  }
+}

@@ -61,6 +61,7 @@
     drawerBcvLabel.textContent = `Tasa BCV: Bs. ${formatted} / USD`;
     renderProducts();
     renderCart();
+    window.dispatchEvent(new CustomEvent("hope:stateUpdated"));
   }
 
   async function syncBcv() {
@@ -254,6 +255,9 @@
         label: "Sin Delivery (Galería Plaza ↔ Col. Rep. México)"
       };
     }
+    if (window.HopeMapQuote && window.HopeMapQuote.mode === "delivery") {
+      return window.HopeMapQuote;
+    }
     const opt = quickZoneSelect.options[quickZoneSelect.selectedIndex];
     return {
       mode: "delivery",
@@ -313,6 +317,7 @@
     deliveryBs.textContent = Data.formatBs(quote.cost, bcvRate);
     grandTotalUsd.textContent = Data.formatUSD(grand);
     grandTotalBs.textContent = Data.formatBs(grand, bcvRate);
+    window.dispatchEvent(new CustomEvent("hope:stateUpdated"));
   }
 
   function openCart() {
@@ -340,10 +345,20 @@
   });
 
   quickZoneSelect.addEventListener("change", () => {
+    window.HopeMapQuote = null;
     document.querySelector('input[name="deliveryMode"][value="delivery"]').checked = true;
     const q = getDeliveryQuote();
     Data.trackEvent("quote_delivery", `Cotizó: ${q.label} (${Data.formatUSD(q.cost)})`);
     renderCart();
+  });
+
+  window.addEventListener("hope:mapQuoteApplied", (e) => {
+    const quote = e.detail;
+    const radioVal = quote.mode === "pickup" ? "pickup" : "delivery";
+    const radio = document.querySelector(`input[name="deliveryMode"][value="${radioVal}"]`);
+    if (radio) radio.checked = true;
+    renderCart();
+    openCart();
   });
 
   checkoutWaBtn.addEventListener("click", () => {
