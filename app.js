@@ -385,12 +385,13 @@
       return `• ${item.qty}x ${p.name} (${Data.formatUSD(p.price * item.qty)})`;
     });
 
+    const cleanLabel = quote.label.replace(/↔/g, "a");
     const msg = [
-      "Hola Hope Store ✨ Quiero confirmar este pedido:",
+      "Hola Hope Store! Quiero confirmar este pedido:",
       "",
       ...lines,
       "",
-      `Entrega: ${quote.label} (${Data.formatUSD(quote.cost)})`,
+      `Entrega: ${cleanLabel} (${Data.formatUSD(quote.cost)})`,
       quote.mapsUrl ? `Google Maps: ${quote.mapsUrl}` : null,
       `Total USD: ${Data.formatUSD(grand)}`,
       `Total Bs (BCV ${bcvRate.toFixed(2)}): ${Data.formatBs(grand, bcvRate)}`
