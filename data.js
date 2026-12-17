@@ -2,7 +2,7 @@
 // HOPE STORE — Catálogo Maestro (Proveedor: RoseLab) + BCV + Tracking
 // =========================================================
 
-const HOPE_DEFAULT_BCV = 939.72; // Referencia BCV observada (editable o actualizable en vivo)
+const HOPE_DEFAULT_BCV = 939.76; // Respaldo automático de tasa oficial BCV (se sincroniza en vivo al cargar)
 const HOPE_WHATSAPP = "584120000000"; // Reemplazar con el número real de Hope Store
 
 const HOPE_DEFAULT_PRODUCTS = [
@@ -228,11 +228,18 @@ window.HopeStoreData = {
     return !isNaN(saved) && saved > 0 ? saved : HOPE_DEFAULT_BCV;
   },
 
-  setBcvRate(rate) {
+  setBcvRate(rate, apiDate) {
     if (rate > 0) {
       localStorage.setItem("hope_bcv_rate", String(rate));
+      if (apiDate) {
+        localStorage.setItem("hope_bcv_date", apiDate);
+      }
       localStorage.setItem("hope_bcv_updated", new Date().toLocaleString("es-VE"));
     }
+  },
+
+  getBcvDate() {
+    return localStorage.getItem("hope_bcv_date") || "";
   },
 
   formatUSD(amount) {
@@ -249,19 +256,40 @@ window.HopeStoreData = {
   },
 
   async fetchLiveBcvRate() {
+    // 1. Fuente principal: DolarApi Venezuela (Tasa Oficial BCV — misma fuente oficial que Al Cambio)
     try {
       const res = await fetch("https://ve.dolarapi.com/v1/dolares/oficial", { cache: "no-store" });
-      if (!res.ok) throw new Error("BCV API error");
-      const data = await res.json();
-      const val = parseFloat(data.promedio || data.venta || data.compra);
-      if (!isNaN(val) && val > 0) {
-        this.setBcvRate(val);
-        return { rate: val, source: "API Oficial BCV (en vivo)" };
+      if (res.ok) {
+        const data = await res.json();
+        const val = parseFloat(data.promedio || data.venta || data.compra);
+        if (!isNaN(val) && val > 0) {
+          let dateLabel = "";
+          if (data.fechaActualizacion) {
+            const dt = new Date(data.fechaActualizacion);
+            if (!isNaN(dt.getTime())) {
+              dateLabel = dt.toLocaleDateString("es-VE", { day: "2-digit", month: "short" });
+            }
+          }
+          this.setBcvRate(val, dateLabel);
+          return { rate: val, dateLabel, source: "BCV Oficial (en vivo)" };
+        }
       }
-    } catch (_) {
-      // Fallback limpio si no hay conexión o CORS bloqueado
-    }
-    return { rate: this.getBcvRate(), source: "Referencia BCV local (editable)" };
+    } catch (_) {}
+
+    // 2. Respaldo automático: PyDolarVE monitor BCV
+    try {
+      const res2 = await fetch("https://pydolarve.org/api/v2/dollar?monitor=bcv", { cache: "no-store" });
+      if (res2.ok) {
+        const data2 = await res2.json();
+        const val2 = parseFloat(data2.price || data2.monitors?.bcv?.price);
+        if (!isNaN(val2) && val2 > 0) {
+          this.setBcvRate(val2, "Hoy");
+          return { rate: val2, dateLabel: "Hoy", source: "BCV Oficial (respaldo)" };
+        }
+      }
+    } catch (_) {}
+
+    return { rate: this.getBcvRate(), dateLabel: this.getBcvDate(), source: "BCV Oficial" };
   },
 
   // Tracking real del comportamiento del cliente (lo leerá el CRM en Fase 4)

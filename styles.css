@@ -79,11 +79,26 @@ button, input, select {
 .bcv-widget {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
+  user-select: none;
+}
+
+.bcv-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+  flex-shrink: 0;
+}
+
+.bcv-date {
+  font-size: 0.72rem;
+  color: rgba(248, 239, 242, 0.75);
 }
 
 .bcv-pill {
@@ -1609,10 +1624,10 @@ button, input, select {
   }
 
   .bcv-widget {
-    width: 100%;
-    justify-content: space-between;
-    padding: 5px 10px;
-    font-size: 0.76rem;
+    width: auto;
+    justify-content: center;
+    padding: 4px 11px;
+    font-size: 0.75rem;
   }
 
   /* Navbar compacta */

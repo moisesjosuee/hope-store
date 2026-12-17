@@ -13,10 +13,9 @@
 
   // Elementos DOM
   const bcvRateDisplay = document.getElementById("bcvRateDisplay");
+  const bcvDateDisplay = document.getElementById("bcvDateDisplay");
   const footerBcvNote = document.getElementById("footerBcvNote");
   const drawerBcvLabel = document.getElementById("drawerBcvLabel");
-  const editBcvBtn = document.getElementById("editBcvBtn");
-  const syncBcvBtn = document.getElementById("syncBcvBtn");
 
   const searchInput = document.getElementById("searchInput");
   const categoryPills = document.getElementById("categoryPills");
@@ -52,40 +51,32 @@
   const modalProductStock = document.getElementById("modalProductStock");
   const modalAddBtn = document.getElementById("modalAddBtn");
 
-  // 1. Tasa BCV
-  function updateBcvUI() {
+  // 1. Tasa Oficial BCV (100% automática y de solo lectura para el cliente)
+  function updateBcvUI(dateLabel) {
     const formatted = bcvRate.toLocaleString("es-VE", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+    const dLabel = dateLabel || Data.getBcvDate();
     bcvRateDisplay.textContent = `Bs. ${formatted}`;
-    footerBcvNote.textContent = `Tasa BCV activa: Bs. ${formatted}`;
-    drawerBcvLabel.textContent = `Tasa BCV: Bs. ${formatted} / USD`;
+    if (bcvDateDisplay) {
+      bcvDateDisplay.textContent = dLabel ? `· ${dLabel}` : "";
+    }
+    footerBcvNote.textContent = `Tasa oficial BCV: Bs. ${formatted}${dLabel ? ` (${dLabel})` : ""}`;
+    drawerBcvLabel.textContent = `Tasa oficial BCV: Bs. ${formatted} / USD`;
     renderProducts();
     renderCart();
     window.dispatchEvent(new CustomEvent("hope:stateUpdated"));
   }
 
   async function syncBcv() {
-    syncBcvBtn.textContent = "…";
     const result = await Data.fetchLiveBcvRate();
     bcvRate = result.rate;
-    syncBcvBtn.textContent = "↻";
-    updateBcvUI();
+    updateBcvUI(result.dateLabel);
   }
 
-  editBcvBtn.addEventListener("click", () => {
-    const input = prompt("Ingresa la tasa oficial BCV del día (Bs. por 1 USD):", bcvRate.toFixed(2));
-    if (!input) return;
-    const parsed = parseFloat(input.replace(",", "."));
-    if (!isNaN(parsed) && parsed > 0) {
-      bcvRate = parsed;
-      Data.setBcvRate(bcvRate);
-      updateBcvUI();
-    }
-  });
-
-  syncBcvBtn.addEventListener("click", syncBcv);
+  // Re-sincroniza silenciosamente cada 15 minutos
+  setInterval(syncBcv, 15 * 60 * 1000);
 
   // 2. Categorías
   function renderCategories() {
