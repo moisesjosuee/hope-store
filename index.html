@@ -16,11 +16,12 @@
   <div class="top-bcv-bar">
     <div class="container top-bcv-inner">
       <div class="top-bcv-promo">
-        <span>✨ Entrega <strong>GRATIS</strong> en el centro de Maracay (Galería Plaza ↔ Colegio República de México) · 💳 Pago Móvil a tasa BCV y Divisas</span>
+        <span class="promo-full">✨ Entrega <strong>GRATIS</strong> en el centro de Maracay (Galería Plaza ↔ Colegio República de México) · 💳 Pago Móvil a tasa BCV y Divisas</span>
+        <span class="promo-short">✨ Entrega <strong>GRATIS</strong> Galería Plaza ↔ Rep. México</span>
       </div>
       <div class="bcv-widget" title="Tasa oficial del Banco Central de Venezuela">
         <span class="bcv-pill">BCV</span>
-        <span>1 USD = <strong id="bcvRateDisplay">Bs. 939,72</strong></span>
+        <span>1$ = <strong id="bcvRateDisplay">Bs. 939,72</strong></span>
         <button type="button" id="editBcvBtn" class="bcv-mini-btn" aria-label="Editar tasa BCV">Ajustar</button>
         <button type="button" id="syncBcvBtn" class="bcv-mini-btn" aria-label="Sincronizar tasa BCV">↻</button>
       </div>
@@ -57,7 +58,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="inicio">
     <!-- HERO EDITORIAL -->
     <section class="hero">
       <div class="container hero-grid">
@@ -421,6 +422,29 @@
       </div>
     </div>
   </div>
+
+  <!-- NAVEGACIÓN INFERIOR ESTILO APP PARA CELULARES -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+    <a href="#inicio" class="mobile-nav-item active" data-mob-nav="inicio">
+      <span class="mob-ico" aria-hidden="true">🏠</span>
+      <span>Inicio</span>
+    </a>
+    <a href="#catalogo" class="mobile-nav-item" data-mob-nav="catalogo">
+      <span class="mob-ico" aria-hidden="true">💄</span>
+      <span>Catálogo</span>
+    </a>
+    <a href="#entregas" class="mobile-nav-item" data-mob-nav="entregas">
+      <span class="mob-ico" aria-hidden="true">🗺️</span>
+      <span>Mapa</span>
+    </a>
+    <button type="button" id="mobileOpenCartBtn" class="mobile-nav-item mobile-cart-btn">
+      <span class="mob-ico-wrap">
+        <span class="mob-ico" aria-hidden="true">🛍️</span>
+        <span class="mob-cart-dot" id="mobileCartCount">0</span>
+      </span>
+      <span>Bolsa</span>
+    </button>
+  </nav>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="data.js"></script>

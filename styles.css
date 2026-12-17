@@ -34,6 +34,7 @@ body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
@@ -69,6 +70,10 @@ button, input, select {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+.promo-short {
+  display: none;
 }
 
 .bcv-widget {
@@ -837,6 +842,7 @@ button, input, select {
   right: 0;
   width: min(440px, 100vw);
   height: 100vh;
+  height: 100dvh;
   background: var(--surface);
   z-index: 70;
   display: flex;
@@ -1561,6 +1567,400 @@ button, input, select {
   }
 
   #araguaMap {
-    height: 340px;
+    height: 320px;
+  }
+}
+
+/* =========================================================
+   NAVEGACIÓN INFERIOR ESTILO APP + OPTIMIZACIÓN MÓVIL PRO
+   ========================================================= */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 78px;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  /* Barra BCV compacta y limpia en celular */
+  .top-bcv-bar {
+    padding: 7px 0;
+    font-size: 0.75rem;
+  }
+
+  .top-bcv-inner {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .promo-full {
+    display: none;
+  }
+
+  .promo-short {
+    display: inline;
+    font-size: 0.72rem;
+    opacity: 0.92;
+  }
+
+  .bcv-widget {
+    width: 100%;
+    justify-content: space-between;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Navbar compacta */
+  .nav-inner {
+    padding: 10px 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 1.45rem;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.22em;
+  }
+
+  .cart-trigger {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* Hero ágil y visual en móvil */
+  .hero {
+    padding: 24px 0 42px;
+  }
+
+  .hero-grid {
+    gap: 26px;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    padding: 5px 11px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 2.25rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-lead {
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+    padding-top: 16px;
+  }
+
+  .metric-sep {
+    display: none;
+  }
+
+  .metric strong {
+    font-size: 0.82rem;
+  }
+
+  .metric span {
+    font-size: 0.69rem;
+    line-height: 1.25;
+  }
+
+  .hero-image-card img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-floating {
+    padding: 12px 14px;
+  }
+
+  /* Secciones más compactas */
+  .section {
+    padding: 46px 0;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
+  }
+
+  .section-header h2 {
+    font-size: 1.85rem;
+  }
+
+  /* Carril horizontal deslizable para categorías (estilo App) */
+  .catalog-toolbar {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .category-pills {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-pill {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Grilla de 2 columnas limpia en celular */
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card {
+    border-radius: 16px;
+  }
+
+  .product-media {
+    padding: 12px;
+  }
+
+  .product-tag {
+    top: 8px;
+    left: 8px;
+    font-size: 0.62rem;
+    padding: 3px 7px;
+  }
+
+  .stock-chip {
+    top: 8px;
+    right: 8px;
+    font-size: 0.62rem;
+    padding: 3px 7px;
+  }
+
+  .product-body {
+    padding: 12px;
+  }
+
+  .product-cat {
+    font-size: 0.64rem;
+  }
+
+  .product-title {
+    font-size: 0.86rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .product-desc {
+    display: none;
+  }
+
+  .product-price-row {
+    padding-top: 8px;
+    margin-bottom: 10px;
+  }
+
+  .price-usd {
+    font-size: 1.05rem;
+  }
+
+  .price-bs {
+    font-size: 0.7rem;
+  }
+
+  .btn-add-card {
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Mapa y cotizador 100% adaptados sin desbordes */
+  .delivery-info-card {
+    padding: 20px 18px;
+  }
+
+  .aragua-map-studio {
+    padding: 16px 14px;
+    border-radius: 18px;
+    margin-top: 20px;
+  }
+
+  .map-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .map-search-group,
+  .map-select-group {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .map-search-row {
+    width: 100%;
+  }
+
+  .map-search-input,
+  .map-select {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.86rem;
+  }
+
+  .map-quick-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-map-chip {
+    width: 100%;
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
+
+  #araguaMap {
+    height: 295px;
+  }
+
+  .map-quote-panel {
+    padding: 16px 14px;
+  }
+
+  .compare-grid {
+    gap: 8px;
+  }
+
+  .compare-card {
+    padding: 10px;
+  }
+
+  .compare-card strong {
+    font-size: 0.95rem;
+  }
+
+  /* Modal producto tipo Bottom-Sheet en celular */
+  .modal-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .product-modal {
+    width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .modal-img-wrap {
+    padding: 18px;
+  }
+
+  .modal-img-wrap img {
+    max-height: 190px;
+  }
+
+  .modal-info {
+    padding: 18px 20px 24px;
+  }
+
+  /* Barra inferior fija estilo App móvil */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 24px rgba(36, 25, 29, 0.08);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 2px;
+    border-radius: 10px;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+
+  .mobile-nav-item.active,
+  .mobile-nav-item:active {
+    color: var(--rose);
+    background: var(--rose-tint);
+  }
+
+  .mob-ico {
+    font-size: 1.15rem;
+    line-height: 1.1;
+  }
+
+  .mob-ico-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mob-cart-dot {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--rose);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: none;
+    place-items: center;
   }
 }

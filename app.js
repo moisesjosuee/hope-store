@@ -23,10 +23,12 @@
   const productsGrid = document.getElementById("productsGrid");
 
   const openCartBtn = document.getElementById("openCartBtn");
+  const mobileOpenCartBtn = document.getElementById("mobileOpenCartBtn");
   const closeCartBtn = document.getElementById("closeCartBtn");
   const cartDrawer = document.getElementById("cartDrawer");
   const cartBackdrop = document.getElementById("cartBackdrop");
   const cartCount = document.getElementById("cartCount");
+  const mobileCartCount = document.getElementById("mobileCartCount");
   const cartItemsContainer = document.getElementById("cartItemsContainer");
   const quickZoneSelect = document.getElementById("quickZoneSelect");
   const checkoutWaBtn = document.getElementById("checkoutWaBtn");
@@ -269,6 +271,10 @@
   function renderCart() {
     const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
     cartCount.textContent = totalQty;
+    if (mobileCartCount) {
+      mobileCartCount.textContent = totalQty;
+      mobileCartCount.style.display = totalQty > 0 ? "inline-grid" : "none";
+    }
 
     if (cart.length === 0) {
       cartItemsContainer.innerHTML = `<div class="empty-cart">Tu bolsa está vacía ✨<br/>Agrega tus productos favoritos para cotizar en USD y Bolívares (BCV).</div>`;
@@ -333,8 +339,18 @@
   }
 
   openCartBtn.addEventListener("click", openCart);
+  if (mobileOpenCartBtn) mobileOpenCartBtn.addEventListener("click", openCart);
   closeCartBtn.addEventListener("click", closeCart);
   cartBackdrop.addEventListener("click", closeCart);
+
+  // Resaltar pestaña activa en la barra inferior móvil
+  const mobileNavLinks = document.querySelectorAll(".mobile-nav-item[data-mob-nav]");
+  mobileNavLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNavLinks.forEach((l) => l.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
 
   document.querySelectorAll('input[name="deliveryMode"]').forEach((radio) => {
     radio.addEventListener("change", () => {
