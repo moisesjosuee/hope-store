@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hope Store CRM | Bandeja Omnicanal, Stock RoseLab &amp; Comportamiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="crm.css" />
+</head>
+<body>
+  <div class="crm-shell">
+    <!-- BARRA LATERAL -->
+    <aside class="crm-sidebar">
+      <div class="crm-brand">
+        <div class="crm-logo-circle">H</div>
+        <div>
+          <strong>HOPE STORE</strong>
+          <span>CRM Omnicanal</span>
+        </div>
+      </div>
+
+      <nav class="crm-nav" aria-label="Módulos del CRM">
+        <button type="button" class="crm-nav-btn active" data-view="inbox">
+          <span>💬 Bandeja Omnicanal</span>
+          <span class="nav-pill" id="totalUnreadBadge">4</span>
+        </button>
+        <button type="button" class="crm-nav-btn" data-view="inventory">
+          <span>📦 Stock &amp; Proveedor RoseLab</span>
+          <span class="nav-pill warn" id="lowStockBadge">3</span>
+        </button>
+        <button type="button" class="crm-nav-btn" data-view="analytics">
+          <span>🔍 Comportamiento &amp; Búsquedas</span>
+          <span class="nav-pill live" id="liveEventsBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bcv-card">
+        <span class="live-tag"><i class="dot"></i> Tasa Oficial BCV</span>
+        <strong id="crmBcvValue">Bs. 939,76</strong>
+        <small id="crmBcvDate">Sincronizada en vivo</small>
+      </div>
+
+      <a href="index.html" class="back-store-link">← Ir a la Tienda Pública</a>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="crm-main">
+      <!-- TOPBAR KPI -->
+      <header class="crm-topbar">
+        <div>
+          <h1 id="viewTitle">Bandeja Omnicanal Unificada</h1>
+          <p id="viewSubtitle">Responde WhatsApp, Instagram y Facebook desde un mismo lugar con visibilidad completa del cliente.</p>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-chip">
+            <span>Leads Activos</span>
+            <strong id="kpiLeads">6</strong>
+          </div>
+          <div class="kpi-chip">
+            <span>Unidades en Stock</span>
+            <strong id="kpiStockUnits">0</strong>
+          </div>
+          <div class="kpi-chip accent">
+            <span>Ganancia Potencial</span>
+            <strong id="kpiPotentialProfit">$0.00</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           VISTA 1: BANDEJA OMNICANAL (WHATSAPP / IG / FB)
+           ===================================================== -->
+      <section id="view-inbox" class="crm-view active">
+        <!-- Barra de filtros por canal -->
+        <div class="channel-bar">
+          <button type="button" class="channel-tab active" data-channel="all">
+            🌐 Todos <span class="ch-count" id="count-all">0</span>
+          </button>
+          <button type="button" class="channel-tab wa" data-channel="whatsapp">
+            🟢 WhatsApp <span class="ch-count" id="count-whatsapp">0</span>
+          </button>
+          <button type="button" class="channel-tab ig" data-channel="instagram">
+            🟣 Instagram <span class="ch-count" id="count-instagram">0</span>
+          </button>
+          <button type="button" class="channel-tab fb" data-channel="facebook">
+            🔵 Facebook <span class="ch-count" id="count-facebook">0</span>
+          </button>
+
+          <input
+            type="search"
+            id="inboxSearch"
+            class="inbox-search"
+            placeholder="Buscar cliente, producto o zona..."
+          />
+        </div>
+
+        <div class="inbox-workspace">
+          <!-- Columna 1: Lista de conversaciones -->
+          <div class="conversations-list" id="conversationsList"></div>
+
+          <!-- Columna 2: Chat activo -->
+          <div class="chat-panel">
+            <div class="chat-header" id="chatHeader"></div>
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <!-- Respuestas rápidas de agencia -->
+            <div class="quick-replies">
+              <button type="button" class="qr-btn" data-qr="free">📍 Zona gratis Galería Plaza</button>
+              <button type="button" class="qr-btn" data-qr="bcv">💱 Enviar tasa BCV de hoy</button>
+              <button type="button" class="qr-btn" data-qr="stock">✅ Confirmar stock disponible</button>
+            </div>
+
+            <form id="chatForm" class="chat-composer">
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Escribe una respuesta al cliente..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="btn-send">Enviar</button>
+            </form>
+          </div>
+
+          <!-- Columna 3: Comportamiento y recorrido del cliente -->
+          <aside class="customer-intel" id="customerIntel"></aside>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VISTA 2: STOCK Y COSTOS DEL PROVEEDOR (ROSELAB)
+           ===================================================== -->
+      <section id="view-inventory" class="crm-view">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>Control de Stock &amp; Rentabilidad vs Proveedor (RoseLab)</h2>
+              <p>Los cambios de stock que hagas aquí se reflejan en vivo en la tienda pública <code>index.html</code>.</p>
+            </div>
+            <button type="button" id="restockOrderBtn" class="btn-primary-crm">
+              📋 Generar pedido de reposición a RoseLab
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Producto / SKU</th>
+                  <th>Categoría</th>
+                  <th>Stock Actual</th>
+                  <th>Costo Proveedor</th>
+                  <th>Ref. RoseLab</th>
+                  <th>Venta Hope Store</th>
+                  <th>Ganancia Neta</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           VISTA 3: INTELIGENCIA DE BÚSQUEDAS Y RECORRIDO EN VIVO
+           ===================================================== -->
+      <section id="view-analytics" class="crm-view">
+        <div class="analytics-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>🔎 Qué buscan primero las clientas</h2>
+                <p>Términos más buscados e intención real en Hope Store.</p>
+              </div>
+            </div>
+            <div id="topSearchesBox" class="rank-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>👀 Dónde se detuvieron más</h2>
+                <p>Productos más inspeccionados y tasa de decisión de compra.</p>
+              </div>
+            </div>
+            <div id="topViewedBox" class="rank-list"></div>
+          </div>
+
+          <div class="panel-card span-2">
+            <div class="panel-head">
+              <div>
+                <h2>⚡ Feed en vivo de tu tienda web (Tracking Real)</h2>
+                <p>Todo lo que tú o una clienta busquen, abran o agreguen a la bolsa en <code>index.html</code> aparece aquí automáticamente.</p>
+              </div>
+              <button type="button" id="refreshLiveBtn" class="btn-secondary-crm">↻ Actualizar feed</button>
+            </div>
+            <div id="liveEventsFeed" class="live-feed"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="crm.js"></script>
+</body>
+</html>
