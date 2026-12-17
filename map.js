@@ -20,6 +20,28 @@
     [10.25070, -67.60785]
   ];
 
+  // Lugares / puntos de referencia exactos muy buscados en Maracay y Aragua
+  const ARAGUA_LANDMARKS = [
+    { name: "C.C. Las Américas / Parque Las Américas (Las Delicias)", lat: 10.2738, lng: -67.5792, zone: "Las Delicias" },
+    { name: "C.C. Paseo Las Delicias I y II", lat: 10.2775, lng: -67.5778, zone: "Las Delicias" },
+    { name: "C.C. Hyper Jumbo Mall", lat: 10.2496, lng: -67.5892, zone: "Centro / Av. Casanova Godoy" },
+    { name: "C.C. Parque Aragua", lat: 10.2478, lng: -67.5955, zone: "Parque Aragua" },
+    { name: "C.C. Maracay Plaza", lat: 10.2415, lng: -67.5894, zone: "Av. Bermúdez" },
+    { name: "C.C. Global", lat: 10.2580, lng: -67.5931, zone: "Av. Bolívar Este" },
+    { name: "C.C. Unicentro Maracay", lat: 10.2512, lng: -67.5908, zone: "Av. Bolívar" },
+    { name: "C.C. Parque Los Aviadores (Palo Negro)", lat: 10.1895, lng: -67.5471, zone: "Palo Negro" },
+    { name: "C.C. La Morita / Diga Center", lat: 10.2289, lng: -67.5295, zone: "La Morita" },
+    { name: "Hospital Central de Maracay (HCM)", lat: 10.2646, lng: -67.5829, zone: "La Floresta / Soledad" },
+    { name: "UCV Campus Maracay (Agronomía / Veterinaria)", lat: 10.2722, lng: -67.6114, zone: "El Limón / Av. Universidad" },
+    { name: "Terminal Central de Maracay", lat: 10.2412, lng: -67.5973, zone: "Centro Sur" },
+    { name: "Plaza Bolívar de Maracay", lat: 10.2528, lng: -67.6004, zone: "Centro de Maracay" },
+    { name: "C.C. Galería Plaza (Zona Gratuita)", lat: 10.25219, lng: -67.60662, zone: "Zona Gratuita" },
+    { name: "Colegio República de México (Zona Gratuita)", lat: 10.25195, lng: -67.60521, zone: "Zona Gratuita" },
+    { name: "C.C. Mariño Plaza (Turmero)", lat: 10.2292, lng: -67.4735, zone: "Turmero" },
+    { name: "C.C. Star Center (Cagua)", lat: 10.1887, lng: -67.4565, zone: "Cagua" },
+    { name: "C.C. Palma Center (La Victoria)", lat: 10.2266, lng: -67.3358, zone: "La Victoria" }
+  ];
+
   // Zonas clave de todo el Estado Aragua con coordenadas reales
   const ARAGUA_ZONES = [
     { name: "C.C. Galería Plaza (Gratis)", lat: 10.25219, lng: -67.60662, free: true, group: "Gratis" },
@@ -233,6 +255,11 @@
   const quickAraguaSelect = document.getElementById("quickAraguaSelect");
   const btnFocusFree = document.getElementById("btnFocusFree");
   const btnFocusAragua = document.getElementById("btnFocusAragua");
+  const addressSearchInput = document.getElementById("araguaAddressSearch");
+  const btnSearchPlace = document.getElementById("btnSearchPlace");
+  const suggestionsBox = document.getElementById("mapSearchSuggestions");
+  const exactReferenceInput = document.getElementById("exactReferenceInput");
+  const mapsLinkHint = document.getElementById("mapsLinkHint");
 
   function getCartSubtotal() {
     const cart = JSON.parse(localStorage.getItem("hope_cart_v1") || "[]");
@@ -267,6 +294,12 @@
 
     mapWithDeliveryUsd.textContent = Data.formatUSD(withDelivery);
     mapWithDeliveryBs.textContent = `${Data.formatBs(withDelivery, bcv)} BCV`;
+
+    if (mapsLinkHint && currentQuote.coords) {
+      const [lat, lng] = currentQuote.coords;
+      const gmaps = `https://www.google.com/maps?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
+      mapsLinkHint.innerHTML = `Pin exacto listo: <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Ver en Google Maps ↗</a>`;
+    }
   }
 
   function selectLocation(lat, lng, customName, flyZoom) {
@@ -347,16 +380,141 @@
     });
   }
 
+  // Buscador de ubicaciones exactas (Landmarks locales + Geocoding Nominatim en Aragua)
+  function renderSuggestions(items) {
+    if (!suggestionsBox) return;
+    if (!items.length) {
+      suggestionsBox.hidden = true;
+      suggestionsBox.innerHTML = "";
+      return;
+    }
+    suggestionsBox.innerHTML = items
+      .map(
+        (item, idx) => `
+          <button type="button" class="map-suggestion-item" data-sidx="${idx}">
+            <strong>📍 ${item.name}</strong>
+            <span>${item.zone || "Estado Aragua"}</span>
+          </button>
+        `
+      )
+      .join("");
+    suggestionsBox.hidden = false;
+
+    suggestionsBox.querySelectorAll(".map-suggestion-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = items[Number(btn.dataset.sidx)];
+        suggestionsBox.hidden = true;
+        addressSearchInput.value = picked.name;
+        if (exactReferenceInput) {
+          exactReferenceInput.value = picked.name;
+        }
+        selectLocation(picked.lat, picked.lng, picked.name, 16);
+      });
+    });
+  }
+
+  function findLocalMatches(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const fromLandmarks = ARAGUA_LANDMARKS.filter(
+      (l) => l.name.toLowerCase().includes(q) || l.zone.toLowerCase().includes(q)
+    );
+    const fromZones = ARAGUA_ZONES.filter((z) => z.name.toLowerCase().includes(q)).map((z) => ({
+      name: z.name,
+      lat: z.lat,
+      lng: z.lng,
+      zone: z.group
+    }));
+    return [...fromLandmarks, ...fromZones].slice(0, 6);
+  }
+
+  async function searchAraguaPlace() {
+    if (!addressSearchInput) return;
+    const q = addressSearchInput.value.trim();
+    if (!q) return;
+
+    const local = findLocalMatches(q);
+    if (local.length > 0) {
+      renderSuggestions(local);
+    }
+
+    // Buscar también vía Nominatim limitado al Estado Aragua
+    try {
+      btnSearchPlace.textContent = "…";
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=ve&viewbox=-67.95,10.58,-66.95,9.80&bounded=1&q=${encodeURIComponent(
+        q + ", Aragua, Venezuela"
+      )}`;
+      const res = await fetch(url, { headers: { "Accept-Language": "es" } });
+      if (res.ok) {
+        const data = await res.json();
+        const remote = data.map((d) => ({
+          name: d.display_name.split(",").slice(0, 2).join(", "),
+          lat: parseFloat(d.lat),
+          lng: parseFloat(d.lon),
+          zone: "Ubicación exacta en Aragua"
+        }));
+        const merged = [...local, ...remote].slice(0, 6);
+        if (merged.length > 0) {
+          renderSuggestions(merged);
+        } else {
+          suggestionsBox.innerHTML = `<div class="map-suggestion-empty">No hallamos "${q}" automáticamente. Haz clic directo en el mapa y escríbelo como punto de referencia abajo.</div>`;
+          suggestionsBox.hidden = false;
+        }
+      }
+    } catch (_) {
+      if (local.length === 0 && suggestionsBox) {
+        suggestionsBox.innerHTML = `<div class="map-suggestion-empty">Haz clic en tu zona del mapa y escribe "${q}" en el campo de punto exacto.</div>`;
+        suggestionsBox.hidden = false;
+      }
+    } finally {
+      btnSearchPlace.textContent = "Buscar";
+    }
+  }
+
+  if (addressSearchInput) {
+    addressSearchInput.addEventListener("input", () => {
+      const q = addressSearchInput.value.trim();
+      if (q.length < 2) {
+        suggestionsBox.hidden = true;
+        return;
+      }
+      renderSuggestions(findLocalMatches(q));
+    });
+
+    addressSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchAraguaPlace();
+      }
+    });
+  }
+
+  if (btnSearchPlace) {
+    btnSearchPlace.addEventListener("click", searchAraguaPlace);
+  }
+
   // Conectar cotización del mapa directamente con la Bolsa de Compras
   if (applyMapQuoteBtn) {
     applyMapQuoteBtn.addEventListener("click", () => {
+      const refText = exactReferenceInput ? exactReferenceInput.value.trim() : "";
+      const [lat, lng] = currentQuote.coords || FREE_CENTER;
+      const mapsUrl = `https://www.google.com/maps?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
+      const refSuffix = refText ? ` — Punto exacto: ${refText}` : "";
+
       window.HopeMapQuote = {
         mode: currentQuote.isFree ? "pickup" : "delivery",
         cost: currentQuote.costUsd,
+        reference: refText,
+        mapsUrl,
         label: currentQuote.isFree
-          ? "Sin Delivery (Galería Plaza ↔ Col. Rep. México)"
-          : `Delivery Mapa: ${currentQuote.zoneName} (${currentQuote.distanceKm} km)`
+          ? `Sin Delivery (Galería Plaza ↔ Col. Rep. México)${refSuffix}`
+          : `Delivery: ${currentQuote.zoneName} (${currentQuote.distanceKm} km)${refSuffix}`
       };
+
+      Data.trackEvent(
+        "quote_delivery",
+        `Aplicó ubicación: ${currentQuote.zoneName}${refSuffix} (${currentQuote.isFree ? "Gratis" : Data.formatUSD(currentQuote.costUsd)})`
+      );
       window.dispatchEvent(new CustomEvent("hope:mapQuoteApplied", { detail: window.HopeMapQuote }));
     });
   }

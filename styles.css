@@ -1153,9 +1153,141 @@ button, input, select {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 18px;
+}
+
+.map-search-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1.4;
+  min-width: 280px;
+}
+
+.map-search-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.map-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.map-search-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.88rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.map-search-input:focus {
+  border-color: var(--rose);
+}
+
+.btn-map-search {
+  padding: 10px 18px;
+  font-size: 0.84rem;
+}
+
+.map-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.map-suggestions[hidden] {
+  display: none;
+}
+
+.map-suggestion-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.map-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.map-suggestion-item:hover {
+  background: var(--rose-tint);
+}
+
+.map-suggestion-item strong {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.map-suggestion-item span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.map-suggestion-empty {
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.exact-ref-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exact-ref-box label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.exact-ref-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.84rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.exact-ref-input:focus {
+  border-color: var(--rose);
+}
+
+.maps-link-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.maps-link-hint a {
+  color: var(--rose);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .map-select-group {

@@ -186,13 +186,28 @@
         <!-- MAPA INTERACTIVO DE TODO EL ESTADO ARAGUA (RAMA feature/mapa-aragua) -->
         <div class="aragua-map-studio">
           <div class="map-controls-bar">
+            <div class="map-search-group">
+              <label for="araguaAddressSearch">Busca un lugar exacto en Aragua (ej: Parque Las Américas, Hyper Jumbo, Hospital Central):</label>
+              <div class="map-search-row">
+                <input
+                  type="search"
+                  id="araguaAddressSearch"
+                  class="map-search-input"
+                  placeholder="Escribe un C.C., parque, urbanización o dirección en Aragua..."
+                  autocomplete="off"
+                />
+                <button type="button" id="btnSearchPlace" class="btn btn-rose btn-map-search">Buscar</button>
+              </div>
+              <div id="mapSearchSuggestions" class="map-suggestions" hidden></div>
+            </div>
+
             <div class="map-select-group">
-              <label for="quickAraguaSelect">Selecciona tu zona o haz clic en el mapa de Aragua:</label>
+              <label for="quickAraguaSelect">O elige una zona / municipio:</label>
               <select id="quickAraguaSelect" class="map-select"></select>
             </div>
             <div class="map-quick-btns">
-              <button type="button" id="btnFocusFree" class="btn-map-chip free-chip">📍 Ver Zona Gratis (Centro)</button>
-              <button type="button" id="btnFocusAragua" class="btn-map-chip">🗺️ Ver Todo Aragua</button>
+              <button type="button" id="btnFocusFree" class="btn-map-chip free-chip">📍 Zona Gratis</button>
+              <button type="button" id="btnFocusAragua" class="btn-map-chip">🗺️ Todo Aragua</button>
             </div>
           </div>
 
@@ -229,6 +244,17 @@
                   <small id="mapWithDeliveryBs">Bs. 0,00 BCV</small>
                   <em>Según tu punto en Aragua</em>
                 </div>
+              </div>
+
+              <div class="exact-ref-box">
+                <label for="exactReferenceInput">Punto exacto / referencia para llegar:</label>
+                <input
+                  type="text"
+                  id="exactReferenceInput"
+                  class="exact-ref-input"
+                  placeholder="Ej: Parque Las Américas, entrada principal / edificio, piso..."
+                />
+                <small id="mapsLinkHint" class="maps-link-hint">Se enviará el pin exacto de Google Maps al motorizado.</small>
               </div>
 
               <button type="button" id="applyMapQuoteBtn" class="btn btn-rose btn-full">

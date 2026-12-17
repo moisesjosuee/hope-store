@@ -384,9 +384,12 @@
       ...lines,
       "",
       `Entrega: ${quote.label} (${Data.formatUSD(quote.cost)})`,
+      quote.mapsUrl ? `Google Maps: ${quote.mapsUrl}` : null,
       `Total USD: ${Data.formatUSD(grand)}`,
       `Total Bs (BCV ${bcvRate.toFixed(2)}): ${Data.formatBs(grand, bcvRate)}`
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     Data.trackEvent("checkout_whatsapp", `Confirmó cotización por ${Data.formatUSD(grand)} (${quote.label})`);
     window.open(`https://wa.me/${Data.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
