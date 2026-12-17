@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -182,7 +183,86 @@
           </article>
         </div>
 
-        <!-- HOOK_MAPA_ARAGUA: Aquí se inyectará el Mapa Interactivo del Estado Aragua en la rama feature/mapa-aragua -->
+        <!-- MAPA INTERACTIVO DE TODO EL ESTADO ARAGUA (RAMA feature/mapa-aragua) -->
+        <div class="aragua-map-studio">
+          <div class="map-controls-bar">
+            <div class="map-search-group">
+              <label for="araguaAddressSearch">Busca un lugar exacto en Aragua (ej: Parque Las Américas, Hyper Jumbo, Hospital Central):</label>
+              <div class="map-search-row">
+                <input
+                  type="search"
+                  id="araguaAddressSearch"
+                  class="map-search-input"
+                  placeholder="Escribe un C.C., parque, urbanización o dirección en Aragua..."
+                  autocomplete="off"
+                />
+                <button type="button" id="btnSearchPlace" class="btn btn-rose btn-map-search">Buscar</button>
+              </div>
+              <div id="mapSearchSuggestions" class="map-suggestions" hidden></div>
+            </div>
+
+            <div class="map-select-group">
+              <label for="quickAraguaSelect">O elige una zona / municipio:</label>
+              <select id="quickAraguaSelect" class="map-select"></select>
+            </div>
+            <div class="map-quick-btns">
+              <button type="button" id="btnFocusFree" class="btn-map-chip free-chip">📍 Zona Gratis</button>
+              <button type="button" id="btnFocusAragua" class="btn-map-chip">🗺️ Todo Aragua</button>
+            </div>
+          </div>
+
+          <div class="map-layout-grid">
+            <div class="map-canvas-wrap">
+              <div id="araguaMap" aria-label="Mapa interactivo de delivery del Estado Aragua"></div>
+              <div class="map-legend">
+                <span><i class="legend-dot green"></i> Zona Gratuita: Galería Plaza ↔ Col. República de México</span>
+                <span><i class="legend-dot rose"></i> Toca o arrastra el pin para cotizar en todo Aragua</span>
+              </div>
+            </div>
+
+            <aside class="map-quote-panel">
+              <span id="mapZoneStatus" class="map-status-badge free">✓ DENTRO DE LA ZONA GRATUITA ($0.00)</span>
+              <h3 id="mapLocationName">Corredor Gratuito (Galería Plaza ↔ Col. Rep. México)</h3>
+              <p id="mapDistanceText" class="map-distance">0 km · Punto estratégico centro de Maracay</p>
+
+              <div class="quote-cost-box">
+                <span>Costo de Delivery calculado</span>
+                <strong id="mapDeliveryUsd">$0.00</strong>
+                <small id="mapDeliveryBs">Bs. 0,00 BCV</small>
+              </div>
+
+              <div class="compare-grid">
+                <div class="compare-card">
+                  <span class="compare-label">Total SIN Delivery</span>
+                  <strong id="mapPickupTotalUsd">$0.00</strong>
+                  <small id="mapPickupTotalBs">Bs. 0,00 BCV</small>
+                  <em>Retiro Galería Plaza ↔ Rep. México</em>
+                </div>
+                <div class="compare-card highlight">
+                  <span class="compare-label">Total CON esta entrega</span>
+                  <strong id="mapWithDeliveryUsd">$0.00</strong>
+                  <small id="mapWithDeliveryBs">Bs. 0,00 BCV</small>
+                  <em>Según tu punto en Aragua</em>
+                </div>
+              </div>
+
+              <div class="exact-ref-box">
+                <label for="exactReferenceInput">Punto exacto / referencia para llegar:</label>
+                <input
+                  type="text"
+                  id="exactReferenceInput"
+                  class="exact-ref-input"
+                  placeholder="Ej: Parque Las Américas, entrada principal / edificio, piso..."
+                />
+                <small id="mapsLinkHint" class="maps-link-hint">Se enviará el pin exacto de Google Maps al motorizado.</small>
+              </div>
+
+              <button type="button" id="applyMapQuoteBtn" class="btn btn-rose btn-full">
+                Aplicar esta ubicación a mi bolsa
+              </button>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -342,7 +422,9 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="map.js"></script>
 </body>
 </html>

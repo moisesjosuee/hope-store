@@ -61,6 +61,7 @@
     drawerBcvLabel.textContent = `Tasa BCV: Bs. ${formatted} / USD`;
     renderProducts();
     renderCart();
+    window.dispatchEvent(new CustomEvent("hope:stateUpdated"));
   }
 
   async function syncBcv() {
@@ -254,6 +255,9 @@
         label: "Sin Delivery (Galería Plaza ↔ Col. Rep. México)"
       };
     }
+    if (window.HopeMapQuote && window.HopeMapQuote.mode === "delivery") {
+      return window.HopeMapQuote;
+    }
     const opt = quickZoneSelect.options[quickZoneSelect.selectedIndex];
     return {
       mode: "delivery",
@@ -313,6 +317,7 @@
     deliveryBs.textContent = Data.formatBs(quote.cost, bcvRate);
     grandTotalUsd.textContent = Data.formatUSD(grand);
     grandTotalBs.textContent = Data.formatBs(grand, bcvRate);
+    window.dispatchEvent(new CustomEvent("hope:stateUpdated"));
   }
 
   function openCart() {
@@ -340,10 +345,20 @@
   });
 
   quickZoneSelect.addEventListener("change", () => {
+    window.HopeMapQuote = null;
     document.querySelector('input[name="deliveryMode"][value="delivery"]').checked = true;
     const q = getDeliveryQuote();
     Data.trackEvent("quote_delivery", `Cotizó: ${q.label} (${Data.formatUSD(q.cost)})`);
     renderCart();
+  });
+
+  window.addEventListener("hope:mapQuoteApplied", (e) => {
+    const quote = e.detail;
+    const radioVal = quote.mode === "pickup" ? "pickup" : "delivery";
+    const radio = document.querySelector(`input[name="deliveryMode"][value="${radioVal}"]`);
+    if (radio) radio.checked = true;
+    renderCart();
+    openCart();
   });
 
   checkoutWaBtn.addEventListener("click", () => {
@@ -369,9 +384,12 @@
       ...lines,
       "",
       `Entrega: ${quote.label} (${Data.formatUSD(quote.cost)})`,
+      quote.mapsUrl ? `Google Maps: ${quote.mapsUrl}` : null,
       `Total USD: ${Data.formatUSD(grand)}`,
       `Total Bs (BCV ${bcvRate.toFixed(2)}): ${Data.formatBs(grand, bcvRate)}`
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     Data.trackEvent("checkout_whatsapp", `Confirmó cotización por ${Data.formatUSD(grand)} (${quote.label})`);
     window.open(`https://wa.me/${Data.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
