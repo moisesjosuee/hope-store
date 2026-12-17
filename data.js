@@ -3,7 +3,7 @@
 // =========================================================
 
 const HOPE_DEFAULT_BCV = 939.76; // Respaldo automático de tasa oficial BCV (se sincroniza en vivo al cargar)
-const HOPE_WHATSAPP = "584120000000"; // Reemplazar con el número real de Hope Store
+const HOPE_WHATSAPP = "584124367058"; // WhatsApp real configurado para Hope Store
 
 const HOPE_DEFAULT_PRODUCTS = [
   {
